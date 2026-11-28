@@ -7031,7 +7031,7 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-11-28T19:29:57.078520+00:00",
+  "updated_at": "2026-11-28T19:35:01.858744+00:00",
   "project": "Snapdragon Research",
   "platform": "HDK8750 MP",
   "phase": "Phase 2 \u00b7 Mechanism experiments and first-pass idea gates",
@@ -7150,11 +7150,11 @@
   "board_queue": {
     "state": "running",
     "queue_depth": 0,
-    "completed": 32398,
+    "completed": 32412,
     "failed": 533,
-    "utilization": 0.39049126708556836,
-    "window_seconds": 1541150.1775033043,
-    "updated_at": "2026-11-28T19:29:41.538040+00:00",
+    "utilization": 0.39051349888224546,
+    "window_seconds": 1541462.0384871792,
+    "updated_at": "2026-11-28T19:34:53.400931+00:00",
     "definition": "owned job wall time / daemon wall time; not accelerator active utilization"
   },
   "ideas": {
