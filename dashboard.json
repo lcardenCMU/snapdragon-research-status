@@ -7031,7 +7031,7 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-11-29T22:15:41.037125+00:00",
+  "updated_at": "2026-11-29T22:20:46.104654+00:00",
   "project": "Snapdragon Research",
   "platform": "HDK8750 MP",
   "phase": "Phase 2 \u00b7 Mechanism experiments and first-pass idea gates",
@@ -7148,13 +7148,13 @@
     }
   ],
   "board_queue": {
-    "state": "idle",
-    "queue_depth": 670,
-    "completed": 36726,
-    "failed": 537,
-    "utilization": 0.3952074440809854,
-    "window_seconds": 1637504.0452660962,
-    "updated_at": "2026-11-29T22:15:35.827601+00:00",
+    "state": "running",
+    "queue_depth": 1115,
+    "completed": 36734,
+    "failed": 538,
+    "utilization": 0.3952038215290457,
+    "window_seconds": 1637791.6631234712,
+    "updated_at": "2026-11-29T22:20:23.446828+00:00",
     "definition": "owned job wall time / daemon wall time; not accelerator active utilization"
   },
   "ideas": {
@@ -7247,9 +7247,9 @@
         "title": "Code compiled per core type: best-per-core vs best-common",
         "gate": "Best-per-core beats best-common by more than a few percent on a meaningful share of workloads",
         "status": "analysing",
-        "number": "Matched 3.07 GHz, 2-3 runs per cell: best-common loses more than 2% in 0 of 8 workloads (max 0.28%, inside noise); same variant wins on both core types in 7 of 8. Size-oriented code costs twice as much on Prime (lua Os +27.4% vs +12.7%). Prime at native clock unusable (minimum-clock state, in-run droop)",
-        "decision": "2026-11-26 (unconfirmed, relink.md): the 0.28% best-common vs best-per-core gap does NOT survive relinks (unroll-aggr best on both cores; core contrast +0.10 [-0.05,+0.26]). Menu gap withdrawn. Stack stratum moves C5 effects -0.6 to -2.9%: next, more layouts (lay5-9) stratified by stack offset.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29: pooled sessions: unroll-aggr best on both cores (-1.61/-1.29), inline -1.51/-1.21; best-common loss 0 (menu gap stays withdrawn). New resolved interaction: inline gains 0.31 pt less on Prime [+0.03,+0.59].",
+        "decision": "Continue-narrowed: lay10-14 relinks for the inline interaction (round 7d).",
+        "updated": "2026-11-29",
         "note": "No rseq on this kernel: dispatch cost measured with the alternatives | AUDIT 2026-11-26 CONFIRMED: nm confirms the relinks move hot AES/SHA functions to different 64 B offsets.",
         "prior_art": "Risk MEDIUM (HIGH for ML kernels): Park et al. 2019 on A55/A75, SANI OSDI 2026. Nothing for general code or a same-family core pair; expect small gains",
         "line": "Compilation",
@@ -7267,6 +7267,16 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "Reopened 2026-11-23 under the small-effect lens: menu choice worth <=0.37% (stop stands for the menu), but 35 of 64 core x variant interactions are significant, some with opposite signs; continues as CA7/CA8; relink re-test queued 2026-11-24 (c5rl: 5 layouts per arm, crypto stack-stratified); claims wait for it"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Matched 3.07 GHz, 2-3 runs per cell: best-common loses more than 2% in 0 of 8 workloads (max 0.28%, inside noise); same variant wins on both core types in 7 of 8. Size-oriented code costs twice as much on Prime (lua Os +27.4% vs +12.7%). Prime at native clock unusable (minimum-clock state, in-run droop)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "2026-11-26 (unconfirmed, relink.md): the 0.28% best-common vs best-per-core gap does NOT survive relinks (unroll-aggr best on both cores; core contrast +0.10 [-0.05,+0.26]). Menu gap withdrawn. Stack stratum moves C5 effects -0.6 to -2.9%: next, more layouts (lay5-9) stratified by stack offset."
           }
         ]
       },
@@ -7276,13 +7286,13 @@
         "title": "Profile feedback collected per core type",
         "gate": "Same gate as C5",
         "status": "running",
-        "number": "Merged-profile PGO: Prime-Perf -12.3 pts crypto (+21.2 vs +8.9%), sqlite -0.50 (n=30), jpeg +1.2, gap -1.8; main effects -4 to -11%; relinked sqlite c2 PGO -10.98% [-11.17, -10.79] over 5+5 layouts (single-layout c4i -11.00%; layout sd 0.12/0.16%)",
+        "number": "2026-11-29 (self-audited): second session reproduces session 1 inside every interval: PGO crypto +20.43 (c2) / +8.87 (c7), sqlite -10.99 / -11.60. PGO arm uses the MERGED profile, not per-core-type profiles. e6-c4rr-crypto-c2-r2 failed (exit 1, 0.04 s, not retried): session-2 crypto c2 rests on 1 of 2 jobs.",
         "decision": "Continue-narrowed: c4x high-n on missing cores. research/analysis-2026-11-24/backlog.md; relink re-test queued 2026-11-24 (c4rl: 5 layouts per arm, crypto stack-stratified); claims wait for it",
-        "updated": "2026-11-26",
+        "updated": "2026-11-29",
         "prior_art": "See C5",
         "line": "Compilation",
         "paper": "P-D",
-        "readiness": 3,
+        "readiness": 4,
         "tier": "exploratory",
         "job_families": [
           "e6-pgo",
@@ -7291,7 +7301,19 @@
           "e6-c4rl"
         ],
         "blocker": "percore-v2 pgo-use build",
-        "note": " | 2026-11-26 (unconfirmed, relink.md): PGO survives relinks: crypto c2 +20.42% [20.38,20.47], c7 +8.87; Prime-Perf -9.60 [-9.65,-9.55] (first pass -12.3); sqlite Prime-Perf -0.66 [-0.85,-0.48]. Open: rl1 relink sd only 0.01-0.16% - check the relinks move hot functions. | AUDIT 2026-11-26 CONFIRMED-WITH-CAVEAT: -9.60 is a ratio of ratios; on the first-pass scale (difference of %) it is -11.56 vs -12.31, so \"smaller\" overstates the shrinkage."
+        "note": " | 2026-11-26 (unconfirmed, relink.md): PGO survives relinks: crypto c2 +20.42% [20.38,20.47], c7 +8.87; Prime-Perf -9.60 [-9.65,-9.55] (first pass -12.3); sqlite Prime-Perf -0.66 [-0.85,-0.48]. Open: rl1 relink sd only 0.01-0.16% - check the relinks move hot functions. | AUDIT 2026-11-26 CONFIRMED-WITH-CAVEAT: -9.60 is a ratio of ratios; on the first-pass scale (difference of %) it is -11.56 vs -12.31, so \"smaller\" overstates the shrinkage.",
+        "history": [
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Merged-profile PGO: Prime-Perf -12.3 pts crypto (+21.2 vs +8.9%), sqlite -0.50 (n=30), jpeg +1.2, gap -1.8; main effects -4 to -11%; relinked sqlite c2 PGO -10.98% [-11.17, -10.79] over 5+5 layouts (single-layout c4i -11.00%; layout sd 0.12/0.16%)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "readiness",
+            "old": 3
+          }
+        ]
       },
       {
         "id": "C9",
@@ -7532,9 +7554,9 @@
         "title": "Frequency-switch latency vs memory-bound phase length",
         "gate": "A useful share of time is in phases longer than a switch",
         "status": "running",
-        "number": "Prime down 17-24 us, up 79-171 us (grows with step); Performance down 52-67 us, up 85-204 us; 5 ms dwell gives 61-62 us Performance up (n22.md). 40 'failed' runs were a client restore race; data usable",
-        "decision": "2026-11-26: C8 \"memory-bound stalls are small\" basis WITHDRAWN (rested on 0x4005). Continue-narrowed: frequency-sensitivity check first (analysis-2026-11-26/stall2.md).",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited; research/analysis-2026-11-29/counters.md): the frequency-sensitivity method FAILS its KAT: alu/L1 slopes -1.000 (pass) but the 128 MiB chase -1.087 [-1.24,-0.93] Perf / -1.062 [-1.35,-0.78] Prime (band -0.25..0): memory latency in ns falls with CPU OPP (Prime 227/112/101 ns at 1.40/2.25/3.07 GHz), stepwise; consistent with a CPU-driven memory-bus vote (hypothesis). It licenses end-to-end DVFS sensitivity only, not memory-boundness (N20/N11/C8 unchanged).",
+        "decision": "Continue: read-only bus_dcvs inventory queued (e8-busdcvs-inv-r1); then stcfreq2 (6 OPPs/core + bus_dcvs snapshots) and xclus (other cluster high/low); a pinned DDR/LLCC floor is the only full validation.",
+        "updated": "2026-11-29",
         "note": "Two Prime runs executed at 1.01 GHz while cpufreq reported 4.32 GHz; clock-probe jobs stocked",
         "prior_art": "Risk LOW-MEDIUM. Mazouz et al. CSRD 2014 (FTaLaT, Intel). Report the full from-to matrix vs the declared 30 us (research/ideas/prior-art-2026-11-23.md s3)",
         "line": "Memory system",
@@ -7551,6 +7573,16 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "Stop collecting; write up. Phase-length side (C8) not pursued: memory-bound stalls are small in the workloads measured (2026-11-25: that reading used 0x4005, a dependent-chain-only lower bound; for independent-load code it under-counts (counter calibration research/analysis-2026-11-25/stall_counters.md))"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Prime down 17-24 us, up 79-171 us (grows with step); Performance down 52-67 us, up 85-204 us; 5 ms dwell gives 61-62 us Performance up (n22.md). 40 'failed' runs were a client restore race; data usable"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "2026-11-26: C8 \"memory-bound stalls are small\" basis WITHDRAWN (rested on 0x4005). Continue-narrowed: frequency-sensitivity check first (analysis-2026-11-26/stall2.md)."
           }
         ]
       },
@@ -7561,8 +7593,8 @@
         "gate": "The state is reproduced on demand or tied to a trigger",
         "status": "running",
         "number": "Round 3: 22/210 stuck on every route. Round 4 (after 2026-11-23 ~19:00Z): 0/60 plain, 0/60 two-step, 0/60 with and 0/60 without the queue's immediate cpuinfo_cur_freq read; 0 of ~250 Prime runs since. In Prime percore fillers the state occurred ~10% from 2026-11-21 to 18:53Z on 11-23 and never after the USB drops at 18:57Z and 19:45Z (board not rebooted, uptime 23 days)",
-        "decision": "Readback hypothesis refuted. New reading: a latched board-level condition cleared at USB re-enumeration (power-source or PMIC state?). Keep monitoring through the queue's firmware readback in every job; if it returns, read the PMIC, charger and USB state at once",
-        "updated": "2026-11-23",
+        "decision": "Continue: new lead 2026-11-29 (tartan.md, post hoc): 6/7 NEON core-7 jobs that follow an NPU job hosted on core 2 ran at 1.017 GHz (exit 33) vs 0/44 otherwise. Deliberate reproduction clknpu (round 7t).",
+        "updated": "2026-11-29",
         "prior_art": "Risk LOW for the lost request; HIGH for 'rewriting the same value does nothing' (mainline cpufreq returns early when target == policy->cur). To be new: loss rate per trigger, the layer that drops it, a detection rule (research/ideas/prior-art-2026-11-23.md s2)",
         "line": "Memory system",
         "paper": "P-C",
@@ -7572,7 +7604,14 @@
           "clk-",
           "smoke-clk"
         ],
-        "blocker": ""
+        "blocker": "",
+        "history": [
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "Readback hypothesis refuted. New reading: a latched board-level condition cleared at USB re-enumeration (power-source or PMIC state?). Keep monitoring through the queue's firmware readback in every job; if it returns, read the PMIC, charger and USB state at once"
+          }
+        ]
       },
       {
         "id": "N21",
@@ -7597,14 +7636,14 @@
         "title": "Waiting core sets accelerator latency (wake tax on Prime cores)",
         "gate": "Mechanism identified and confirmatory replication",
         "status": "running",
-        "number": "Lever = completion kthreads (gmu_f2h/kgsl_hwsched/kgsl-events, SCHED_FIFO 50 on CPU 0) AND hfi IRQ 365 on Prime: 0/36 tail-or-switch runs vs 6/12 sham (Fisher p=7.5e-5; tail-only 0/36 vs 3/12, p=0.013; audited: 0/34 gives 9.9e-5, the earlier 8.6e-5 was a miscount); kthreads alone 11/24 tail runs (do not prevent the tail regime, but remove the 2-4% low-regime slow calls: 0.0% in 13/13 quiet runs vs sham 2.3-4.3%), IRQ alone likewise; with both moved the cluster still powers down in 20 runs with 0 slow calls (0/20 vs 6/6 sham, p=4e-6). l1-e3: 0/60 vs 7/12 sham (per cell p=0.0046); P(slow | cluster woke <500 us before IRQ) 0.709-0.764 vs 0.020-0.081 across trace sets (round 3: 2470/3231 vs 77/2745); tax 1.72-1.75 ms per isolated completion. Thresholds 750-2000 us give the same result",
-        "decision": "Mechanism identified (exploratory tier; confirmatory L1c pending) and audited (research/audit-2026-11-24/l1.md). Confirmatory L1c lacks a kthreads+IRQ arm: preregistered amendment adds it before its data. Continue: l1d-chain sizes the tax for sparse completions. lead.md",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited, research/audit-2026-11-29/lead_audit.md; research/analysis-2026-11-29/lead.md): l1-e7: kt67+IRQ365->CPU6 0/30 and off01 0/30 tail_or_switch vs sham 14/30 (Fisher 1.7e-5); IRQ alone 13/30, kthreads alone 17/30 (no different). Needed kthreads: kgsl_hwsched+kgsl-events (0/16 vs irq6 9/16; best of 6 subsets; events alone 4/16 not distinguishable from 0). Fix holds at 2/5/10/20 ms (0/40 vs 29/40) and over 50k calls (0/6 vs 6/6 high-slow windows, -50.2 pts). COST: with the fix, Performance-core waiters (cores 0/2/4) pay +1.9 to +3.5 ms per call (36/36 non-low vs 0/36; bimodal 2.1/3.9 ms modes) while core 7 gains (-1.0 to -1.7 ms). The fix is not a safe global setting; the completion path must follow the waiter. Caveat: queue randomization dissolved the stocked blocks (pairing by time gives the same conclusions); the Prime power-down count does not explain the cost.",
+        "decision": "Continue: round 7l queued (455 jobs): two concurrent waiters on both clusters, completion path follows the waiter, waker-traced kthread subsets.",
+        "updated": "2026-11-29",
         "note": "Leading explanation: Prime cluster enters its cluster-level idle state while the waiter sleeps | 2026-11-26 (exploratory, unconfirmed; l1c.md): IRQ 365 alone does not remove the tail regime (l1-e3b 6/24 vs sham 6/12, p 0.16; one 15-min tail window hit every arm); tax in tail runs unchanged (2.06 vs 2.10 ms). Lever = kthreads AND IRQ together. l1-e7 stock queued.",
         "prior_art": "Risk MEDIUM (HIGH if sold as a new mechanism). The cluster exit latency (1983 us) is in the SM8750 idle-state patch (LKML 2025-02). To be new: time each hop (IRQ, gmu kthread, retire, IPI, waiter), name which cluster's exit is paid, and test IRQ steering / QoS levers with their cost (research/ideas/prior-art-2026-11-23.md s1)",
         "line": "Wake tax",
         "paper": "P-A",
-        "readiness": 3,
+        "readiness": 4,
         "tier": "exploratory",
         "job_families": [
           "l1-",
@@ -7638,7 +7677,24 @@
           "l1-e3-irq",
           "l1-e6"
         ],
-        "blocker": "l1-e3 results; gpu_wait_v4 for the long run"
+        "blocker": "l1-e3 results; gpu_wait_v4 for the long run",
+        "history": [
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Lever = completion kthreads (gmu_f2h/kgsl_hwsched/kgsl-events, SCHED_FIFO 50 on CPU 0) AND hfi IRQ 365 on Prime: 0/36 tail-or-switch runs vs 6/12 sham (Fisher p=7.5e-5; tail-only 0/36 vs 3/12, p=0.013; audited: 0/34 gives 9.9e-5, the earlier 8.6e-5 was a miscount); kthreads alone 11/24 tail runs (do not prevent the tail regime, but remove the 2-4% low-regime slow calls: 0.0% in 13/13 quiet runs vs sham 2.3-4.3%), IRQ alone likewise; with both moved the cluster still powers down in 20 runs with 0 slow calls (0/20 vs 6/6 sham, p=4e-6). l1-e3: 0/60 vs 7/12 sham (per cell p=0.0046); P(slow | cluster woke <500 us before IRQ) 0.709-0.764 vs 0.020-0.081 across trace sets (round 3: 2470/3231 vs 77/2745); tax 1.72-1.75 ms per isolated completion. Thresholds 750-2000 us give the same result"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "Mechanism identified (exploratory tier; confirmatory L1c pending) and audited (research/audit-2026-11-24/l1.md). Confirmatory L1c lacks a kthreads+IRQ arm: preregistered amendment adds it before its data. Continue: l1d-chain sizes the tax for sparse completions. lead.md"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "readiness",
+            "old": 3
+          }
+        ]
       },
       {
         "id": "L2",
@@ -7646,9 +7702,9 @@
         "title": "DSP and NPU clients sharing the one Hexagon processor",
         "gate": "Anything beyond expected sharing of a single processor",
         "status": "running",
-        "number": "Sustained-mode NPU 73 us alone vs 99-388 us with an HVX client; default-mode effect depends on HVX thread build and duty; a CPU-only feeder alone gives 7-20% (exploratory)",
-        "decision": "Short follow-up with a vote arm: earlier l2-d3, l2-d4, hex-coupling and replica-hex used the default vote only (R25b: default vote costs 2-7x); l2-e2 t1-t6 x vote, 120 jobs",
-        "updated": "2026-11-24",
+        "number": "2026-11-29 (self-audited; two sessions, 12/12 cells agree in direction): NPU host wall latency next to a DSP HVX client: sustained vote 1.8-2.4x slower (t1-t4; t5 5.5-5.7x, t6 3.2x); default vote 0.59-0.78x (faster) except t5 1.12x; the sustained NPU vote makes the co-running DSP 21-37% faster. execute_us is HOST wall time around graphExecute on CPU 0 (not device time); both host threads share CPU 0 (confound).",
+        "decision": "Continue: l2-e3 queued (DSP host on core 2, spinner-only control, t5 isolated, vote-release lag).",
+        "updated": "2026-11-29",
         "prior_art": "Premise corrected: one Hexagon V79, two protection domains sharing threads, HVX contexts, HMX and clock votes. Qualcomm documents this co-running case. Risk HIGH as a discovery; only magnitudes and the failure rate are new",
         "note": "Owner challenge 2026-11-21: both clients run on the same Hexagon, so this is contention on one engine, not coupling between two. New jobs paused pending the prior-art review",
         "line": "Hexagon contention",
@@ -7663,7 +7719,19 @@
           "replica-hex",
           "l2-e2"
         ],
-        "blocker": "Closed as a lead; fold into P-A as a placement fact"
+        "blocker": "Closed as a lead; fold into P-A as a placement fact",
+        "history": [
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Sustained-mode NPU 73 us alone vs 99-388 us with an HVX client; default-mode effect depends on HVX thread build and duty; a CPU-only feeder alone gives 7-20% (exploratory)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "Short follow-up with a vote arm: earlier l2-d3, l2-d4, hex-coupling and replica-hex used the default vote only (R25b: default vote costs 2-7x); l2-e2 t1-t6 x vote, 120 jobs"
+          }
+        ]
       },
       {
         "id": "TH",
@@ -7719,8 +7787,8 @@
         "title": "Wake tax in a decode-like application chain, and QNN/FastRPC from cores 0/6",
         "gate": "Tail tax survives in a multi-kernel chain",
         "status": "running",
-        "number": "Real llama.cpp OpenCL decode (Qwen2.5-1.5B Q4_0, ~20.6 ms/token; PPL 10.12 vs CPU 10.14, -0.14%, v4 build same commit/patch): no wake tax at 50 ms token gap (sham - fix -0.015 ms, CI -0.054..+0.023); at 20 ms CI +-0.7 ms does not exclude ~0.5 ms; gap 0 is not a test (cluster barely idles). Per-token times alternate 19.8/21.5 ms within runs. FLAG: 45-47/54 decode runs print clock_check=low because the check compares with 4.32 GHz while walt caps core 6 at 3.51 GHz (delivered 2.2-3.5 GHz; not the 1.02 GHz stuck state; r=0.04 with token time); flagged and kept",
-        "decision": "Tax not visible in decode at 50 ms (tight); 20 ms weak; gap 0 not a test; 'decode keeps the path warm' is tentative. dec4 queued: gaps 10/20 ms x sham/off01/kt67-irq6 x 20 runs, 128 tokens, performance governor, prespecified clock gate. l1d-chain and l1d-npu size the sparse case",
+        "number": "2026-11-29: l1d-npu + l1d-npur (48+48 jobs): the predicted ~1.7 ms Prime-waiter tail is absent (CI spans 0 in both sessions; interaction opposite to prediction). Replicated instead: cpuidle state1 on CPUs 0-1 adds +103 to +302 us per NPU call with the host on core 0 (Holm 0.016 in all 4 session x vote cells).",
+        "decision": "Continue: FastRPC completion IRQ/kthread inventory and traced core-0 sham vs off01 (l1d-e2, queued).",
         "line": "Wake tax",
         "paper": "P-A",
         "readiness": 0,
@@ -7733,7 +7801,19 @@
           "l1d-dec4"
         ],
         "blocker": "Needs new multi-kernel client",
-        "updated": "2026-11-24"
+        "updated": "2026-11-29",
+        "history": [
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Real llama.cpp OpenCL decode (Qwen2.5-1.5B Q4_0, ~20.6 ms/token; PPL 10.12 vs CPU 10.14, -0.14%, v4 build same commit/patch): no wake tax at 50 ms token gap (sham - fix -0.015 ms, CI -0.054..+0.023); at 20 ms CI +-0.7 ms does not exclude ~0.5 ms; gap 0 is not a test (cluster barely idles). Per-token times alternate 19.8/21.5 ms within runs. FLAG: 45-47/54 decode runs print clock_check=low because the check compares with 4.32 GHz while walt caps core 6 at 3.51 GHz (delivered 2.2-3.5 GHz; not the 1.02 GHz stuck state; r=0.04 with token time); flagged and kept"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "Tax not visible in decode at 50 ms (tight); 20 ms weak; gap 0 not a test; 'decode keeps the path warm' is tentative. dec4 queued: gaps 10/20 ms x sham/off01/kt67-irq6 x 20 runs, 128 tokens, performance governor, prespecified clock gate. l1d-chain and l1d-npu size the sparse case"
+          }
+        ]
       },
       {
         "id": "TH2",
@@ -7844,9 +7924,9 @@
         "title": "Why size-oriented code costs twice as much on the Prime core",
         "gate": "One counter explains >=50% of the Prime excess (lua Os +27.4% vs +12.7%)",
         "status": "running",
-        "number": "2026-11-26 (unconfirmed, c17rl 5 layouts/arm, within core type): Os cycles lua +9.64% [9.05,10.24] Perf, +19.47% [18.90,20.04] Prime; quickjs +10.83 Perf, +17.69 Prime; 53-95% of the increase is in non-whole-cycle-stall cycles (+5.4/+8.2% instructions). WITHDRAWN: \"FE stall explains <0\" and cross-core FE share 22.9 vs 2.5% (Prime books MLP stalls as frontend). Relinks: Prime excess lua +8.96 [8.33,9.58], quickjs +6.18 [4.76,7.62] (relink.md).",
-        "decision": "Continue: slot counters (0x3D/0x3E/0x3F) with the c17rl design; gate cannot be tested with FE/BE buckets across core types.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited; research/analysis-2026-11-29/counters.md): c17slot reproduces the Os cost (lua Prime +19.27 [18.48,20.05]) but the pre-registered slot-width KAT fails in 8/8 cells (Perf 3.46-3.66 vs 4, Prime 6.85-7.48 vs 8; exact on stallcal, broken by mispredicts/cracked ops), so the decomposition is NOT interpreted. Post hoc descriptive only: 0x3E carries 91.5% of lua Prime excess slots, but 0x3E is not frontend-only.",
+        "decision": "Continue: c17opskat (OP_RETIRED/OP_SPEC/BR_RETIRED existence + corrected width identity) queued; c17ops gated on it.",
+        "updated": "2026-11-29",
         "prior_art": "Risk LOW published; HIGH that the effect is small. Front-end counters must explain a core-type difference above run spread (research/ideas/prior-art-2026-11-23.md s8)",
         "line": "Compilation",
         "paper": "P-D",
@@ -7868,6 +7948,16 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "Continue-narrowed: backend counters (c17be); relink re-test queued 2026-11-24 (c17rl: 5 layouts per arm, crypto stack-stratified); claims wait for it"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "2026-11-26 (unconfirmed, c17rl 5 layouts/arm, within core type): Os cycles lua +9.64% [9.05,10.24] Perf, +19.47% [18.90,20.04] Prime; quickjs +10.83 Perf, +17.69 Prime; 53-95% of the increase is in non-whole-cycle-stall cycles (+5.4/+8.2% instructions). WITHDRAWN: \"FE stall explains <0\" and cross-core FE share 22.9 vs 2.5% (Prime books MLP stalls as frontend). Relinks: Prime excess lua +8.96 [8.33,9.58], quickjs +6.18 [4.76,7.62] (relink.md)."
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "Continue: slot counters (0x3D/0x3E/0x3F) with the c17rl design; gate cannot be tested with FE/BE buckets across core types."
           }
         ],
         "note": " | AUDIT 2026-11-26 CONFIRMED (lua rows; quickjs not audited). Scale note: +8.96 relinked vs +9.81 on the first-pass scale."
@@ -7878,13 +7968,13 @@
         "title": "Oryon scheduling model (-mcpu=oryon-1) per core type",
         "gate": ">2% either way in >=2 workloads",
         "status": "running",
-        "number": "oryon-1 >2% in 1-2 workloads (crypto +2.3, lua Prime +2.5; quickjs Prime -1.9 is below 2%); lua interaction +3.9 pts (lua work varies per run, see M2) (audit research/audit-2026-11-24/backlog.md)",
-        "decision": "2026-11-26 (unconfirmed, relink.md): crypto interaction first-pass -0.62 contradicted (+0.05 [+0.03,+0.07]; oryon-1 slower on both, +1.9%); lua Prime-Perf +1.95 [+1.13,+2.78] kept at about half the first pass. Next: lay5-9 relinks, stack-stratified.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited; research/analysis-2026-11-29/layout.md): lua at 10 layouts, -mcpu=oryon-1 vs default: Perf -0.44 [-0.69,-0.18], Prime +1.76 [+1.38,+2.15], core-type difference +2.21 [+1.71,+2.70] (a sign flip by core type). Robust part: the interaction and the Prime slowdown; the Perf gain needs the new-layout session (without it -0.27 [-0.53,-0.00]). -mcpu changes features and tuning, not only the scheduling model. Crypto interaction withdrawn 11-26 (stands).",
+        "decision": "Continue: split tune-only vs features-only arms on lua + quickjs (round 7d) to locate the flip.",
+        "updated": "2026-11-29",
         "prior_art": "LLVM AArch64SchedOryon.td: one model ('Oryon CPU 001'), no Prime/Performance split (research/ideas/prior-art-2026-11-23.md s8)",
         "line": "Compilation",
         "paper": "P-D",
-        "readiness": 0,
+        "readiness": 3,
         "tier": "exploratory",
         "job_families": [
           "e6-oryon",
@@ -7897,6 +7987,21 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "Continue: FE counters (c18fe); relinks before claims; relink re-test queued 2026-11-24 (c18rl: 5 layouts per arm, crypto stack-stratified); claims wait for it"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "oryon-1 >2% in 1-2 workloads (crypto +2.3, lua Prime +2.5; quickjs Prime -1.9 is below 2%); lua interaction +3.9 pts (lua work varies per run, see M2) (audit research/audit-2026-11-24/backlog.md)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "2026-11-26 (unconfirmed, relink.md): crypto interaction first-pass -0.62 contradicted (+0.05 [+0.03,+0.07]; oryon-1 slower on both, +1.9%); lua Prime-Perf +1.95 [+1.13,+2.78] kept at about half the first pass. Next: lay5-9 relinks, stack-stratified."
+          },
+          {
+            "date": "2026-11-29",
+            "field": "readiness",
+            "old": 0
           }
         ],
         "note": " | AUDIT 2026-11-26 CONFIRMED-WITH-CAVEAT: crypto interaction +0.05 [+0.03,+0.07] is resolved nonzero (tiny), not ~0; interval likely narrow because layouts barely differ."
@@ -8185,13 +8290,13 @@
         "title": "Offload break-even curve on a real SoC: MLP NPU (QNN) vs NEON, warm and cold, CPU cache state after",
         "gate": "Continue if the curve is clean and break-even sits orders of magnitude above AXAR-sized functions",
         "status": "running",
-        "number": "Batch 1. Default vote: NPU/NEON 14,000x (FlyBot) to 7.8x (22M), floor 0.7 ms, 1.8-2.4x DCVS step-up (bimodal). Sustained vote: floor 67 us; residual step 7-14% (steady/early 1.00 Perf host to 22M, 1.07-1.14 Prime host and at 51-55M); steady NPU/NEON 1,300x FlyBot, 220-430x HomeBot, 4.6-7.6x PatrolBot, 1.14-1.61x at 22M, 1.03-1.05x (Perf) / 1.39-1.40x (Prime) at 51-55M; before the step the NPU beats a Performance core at 51-55M (0.92-0.93x). Batch 64 big22m 0.85 ms = batch 1 (smoke, 1 job). DRAM-bound reading unverified (bw check queued). Audited 2026-11-24: medians reproduce; check covers first/last call only",
-        "decision": "2026-11-26 (unconfirmed, r25d.md): batch 1 no NPU win even with the vote; with the sustained vote the NPU wins from batch 4 at >=5.8M MACs on Perf (0.59) and >=22M on Prime (0.77), every net >= PatrolBot from batch 16; NPU time flat batch 1-64; r25e every-call check 0/19,920 failures, timings unchanged; floors 66-68 us sustained vs 690-740 us default; bw 63.65/72.4 GB/s. FlyBot 1,300x is a lower bound. Default-vote labels needed on N34, R25 v1, Lead1/Lead2 default-only families. Next: GPU path, vote vs call gap, fine batch crossing. Replication t-r25dr queued.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited, research/audit-2026-11-29/tartan_audit.md; research/analysis-2026-11-29/tartan.md): R25d second session agrees (40/40 break-even intervals overlap; 128/130 cells same verdict). Vote x gap POSITIVE 8/8: default/sustained 7.2-40.7x at 10 and 100 ms (min lower bound 2.29). Fine batch, NPU sustained vs ONE NEON core: first outright win Perf host PatrolBot b8 (crossing ~6.9, interpolated), big6m/big22m b2; Prime host big1m b6, big6m b3, big22m b2, PatrolBot none to b8. Contrary: NEON not monotone in batch (4-row kernel). PatrolBot b16-faster anomaly NULL (ABBA 1.0025 / 1.029): it was the early fast mode. 51-55M step NULL. Single-core NEON baseline caveat unchanged and sharper.",
+        "decision": "Continue: multi-core padded NEON baseline (r25_mlp v5 build pending); PatrolBot fast/slow mode; finer 10-100 ms vote sweep (round 7t).",
+        "updated": "2026-11-29",
         "prior_art": "Pending (campaign doc 05 notes one search each)",
         "line": "Tartan (board)",
         "paper": "P-T",
-        "readiness": 2,
+        "readiness": 4,
         "tier": "exploratory",
         "job_families": [
           "t-r25",
@@ -8206,6 +8311,21 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "Gate pass at batch 1 with and without the vote (break-even >5 orders above FlyBot; not reached vs Prime). Continue: R25d batch 1/4/16/64 x 5 nets (r25_mlp v2 --batch), NPU sustained + default arm, NEON 4-row kernels; then GPU path and a STREAM check of the DRAM-bound reading. Earlier repo NPU numbers without --perf-mode sustained are default-vote figures. research/analysis-2026-11-24/r25.md, r25bc.md; R25e (audit follow-up) queued: r25_mlp v4 --vary 4 checks every call with rotating inputs, repeating the headline cells (18 jobs)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Batch 1. Default vote: NPU/NEON 14,000x (FlyBot) to 7.8x (22M), floor 0.7 ms, 1.8-2.4x DCVS step-up (bimodal). Sustained vote: floor 67 us; residual step 7-14% (steady/early 1.00 Perf host to 22M, 1.07-1.14 Prime host and at 51-55M); steady NPU/NEON 1,300x FlyBot, 220-430x HomeBot, 4.6-7.6x PatrolBot, 1.14-1.61x at 22M, 1.03-1.05x (Perf) / 1.39-1.40x (Prime) at 51-55M; before the step the NPU beats a Performance core at 51-55M (0.92-0.93x). Batch 64 big22m 0.85 ms = batch 1 (smoke, 1 job). DRAM-bound reading unverified (bw check queued). Audited 2026-11-24: medians reproduce; check covers first/last call only"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "2026-11-26 (unconfirmed, r25d.md): batch 1 no NPU win even with the vote; with the sustained vote the NPU wins from batch 4 at >=5.8M MACs on Perf (0.59) and >=22M on Prime (0.77), every net >= PatrolBot from batch 16; NPU time flat batch 1-64; r25e every-call check 0/19,920 failures, timings unchanged; floors 66-68 us sustained vs 690-740 us default; bw 63.65/72.4 GB/s. FlyBot 1,300x is a lower bound. Default-vote labels needed on N34, R25 v1, Lead1/Lead2 default-only families. Next: GPU path, vote vs call gap, fine batch crossing. Replication t-r25dr queued."
+          },
+          {
+            "date": "2026-11-29",
+            "field": "readiness",
+            "old": 2
           }
         ],
         "note": " | AUDIT 2026-11-26 CONFIRMED-WITH-CAVEAT: batch 1 = \"never beats outright\" (51M Perf parity 0.85-1.21); baseline is ONE NEON core, single thread: a multi-core CPU baseline is needed (protocol 3.5), likely moves the crossover up; NPU-side corruption test never exercised on board."
@@ -8216,13 +8336,13 @@
         "title": "Anytime planner (FlyBot ARA*) under thermal throttling: Prime vs Performance vs temperature-triggered switch",
         "gate": "Continue if the placement ranking flips with temperature or the switch beats both",
         "status": "running",
-        "number": "Calibration: TB-2 plan() 17.6 (Prime native) / 19.8 (Prime walt) / 29.3 (Perf native) / 43.0 ms (Perf walt); ARA* optimal in 0.07-0.17 ms; on-board verify = host checksum",
-        "decision": "2026-11-26 (unconfirmed, n=1 per cell, r28.md): no placement flip; Prime ahead in every bin of all 4 cells; the temperature switch thrashes (3942 switches) and is never better; Prime 1/1.49 the cycles and plan time follows clock; throttled to 2.45-3.31 GHz with no cooling device active; latch 12/12 pass. Next: r2/r3 replication (16 jobs), heat6+gpu512 flip test, wide-hysteresis switch.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited): replication n=3: Prime ahead in 12/12 replicate pairs in alone/heat6 cells (met prime-perf alone native +0.088 [0.081,0.094], heat6 native +0.047). FLIP REGIME heat6+gpu512: Perf wins in all 3 replicates, whole-window met prime-perf -0.053 [-0.056,-0.051], Perf leads 19/20 30 s bins; Prime user cycles per wall ns fall to ~1.1 GHz in the last 300 s while cpufreq reads 4.32 GHz (silent cap; kgsl cooling up to state 4/12). The pre-registered 60 s gate does not fire (its floor is the heating transient): plan NULL by rule, reversal by the 30 s sensitivity rule. Wide hysteresis: neutral by rule, all 3 switch runs below all 3 Prime runs. Contrary: Prime/Perf cycle ratio 1.467/1.441 in alone-native r2/r3 vs predicted 1.49.",
+        "decision": "Continue: replicate the reversal with a between-replicate floor (n>=5), separate clock from preemption on core 7, delivered-throughput switch, LLCC/DDR logging (round 7t).",
+        "updated": "2026-11-29",
         "prior_art": "Open: no work combines anytime planning, core-type placement and measured throttling; closest arXiv 2610.35231 (simulated YOLO routing)",
         "line": "Tartan (board)",
         "paper": "P-T",
-        "readiness": 0,
+        "readiness": 3,
         "tier": "exploratory",
         "job_families": [
           "t-r28"
@@ -8233,6 +8353,21 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "12 thermal jobs queued, deadlines 23/41/77/142/185 ms (r28cal.json); analyse with r28.py"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "Calibration: TB-2 plan() 17.6 (Prime native) / 19.8 (Prime walt) / 29.3 (Perf native) / 43.0 ms (Perf walt); ARA* optimal in 0.07-0.17 ms; on-board verify = host checksum"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "2026-11-26 (unconfirmed, n=1 per cell, r28.md): no placement flip; Prime ahead in every bin of all 4 cells; the temperature switch thrashes (3942 switches) and is never better; Prime 1/1.49 the cycles and plan time follows clock; throttled to 2.45-3.31 GHz with no cooling device active; latch 12/12 pass. Next: r2/r3 replication (16 jobs), heat6+gpu512 flip test, wide-hysteresis switch."
+          },
+          {
+            "date": "2026-11-29",
+            "field": "readiness",
+            "old": 0
           }
         ],
         "note": " | AUDIT 2026-11-26 CONFIRMED-WITH-CAVEAT: the Prime lead comes from the 23/41 ms (and 77 ms default) deadlines only; both placements hit 100% at looser deadlines; n=1 per cell; heat6-native margin +0.021 vs floor 0.020."
@@ -8427,9 +8562,9 @@
         "title": "Noise source and noise reduction",
         "gate": "Effect relative to measured process-to-process noise; see research/ideas/brainstorm-2026-11-23-chipaware.md",
         "status": "running",
-        "number": "default sd_p 0.08-0.84%; crypto 1.2% ASLR layout modes (ASLR off sd 0.018%); gap/xz THP lottery (THP never sd 0.06-0.10%, +2.9-3.9% slower); m2lx: sqlite layout effects core-type specific (Prime layout sd 0.37%, Perf 0.10%, cross-core r -0.44 (p=0.24 with the 9 layouts as unit; core x layout interaction p=6e-9 with jobs as unit)), Perf-best layout costs Prime 1.08%; lua 'lay1 best on both' was a work artifact; per instruction lua layout effects are core-specific (F=7.0, p 9e-5); lua does variable work per run (instructions vary 1.7-3.8%, r=0.84 with time), which inflates lua layout/compile effects; normalize lua by instructions (audit research/audit-2026-11-24/layout.md)",
+        "number": "2026-11-29: lay5-9 second-session layouts: crypto O2-vs-alt +0.31/+0.48, xz -0.98/-0.79; core-type interactions unresolved (half-width 0.27-0.28). Layout variance estimated from 5 layouts is unstable (new/old variance ratio 0.00-81).",
         "decision": "Gate as written fails (each collapse pins a cause and moves the median 0.4-3.9%). Keep ASLR+THP on; n per arm 120 for 0.3% on crypto/gap/xz, 29 lua, 2 sqlite. M2b stocked (which layout bit). research/analysis-2026-11-24/m2.md; M2b: crypto modes = initial sp offset mod 64 (0/16/32/48 -> 1456/1440/1440/1451 ms), not heap (m2b.md); m2h holdout + m2rl relinked O2-vs-O3 (crypto stack-stratified) stocked; research/analysis-2026-11-24/m2lx.md",
-        "updated": "2026-11-26",
+        "updated": "2026-11-29",
         "prior_art": "See research/ideas/brainstorm-2026-11-23-chipaware.md and research/ideas/prior-art-2026-11-23.md",
         "line": "Chip-aware compilation and AIP",
         "paper": "P-D",
@@ -8443,7 +8578,14 @@
           "e6-m2rl"
         ],
         "blocker": "",
-        "note": " | 2026-11-26 (unconfirmed, relink.md): m2h holdout: Prime-only layout sensitivity confirmed (sqlite F(4,16)=111); \"best for Prime is worst for Perf\" not reproduced; both-core gate not met. Stack stratum flips the crypto O3 effect (pad64 -0.84 vs +0.34..+1.03)."
+        "note": " | 2026-11-26 (unconfirmed, relink.md): m2h holdout: Prime-only layout sensitivity confirmed (sqlite F(4,16)=111); \"best for Prime is worst for Perf\" not reproduced; both-core gate not met. Stack stratum flips the crypto O3 effect (pad64 -0.84 vs +0.34..+1.03).",
+        "history": [
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "default sd_p 0.08-0.84%; crypto 1.2% ASLR layout modes (ASLR off sd 0.018%); gap/xz THP lottery (THP never sd 0.06-0.10%, +2.9-3.9% slower); m2lx: sqlite layout effects core-type specific (Prime layout sd 0.37%, Perf 0.10%, cross-core r -0.44 (p=0.24 with the 9 layouts as unit; core x layout interaction p=6e-9 with jobs as unit)), Perf-best layout costs Prime 1.08%; lua 'lay1 best on both' was a work artifact; per instruction lua layout effects are core-specific (F=7.0, p 9e-5); lua does variable work per run (instructions vary 1.7-3.8%, r=0.84 with time), which inflates lua layout/compile effects; normalize lua by instructions (audit research/audit-2026-11-24/layout.md)"
+          }
+        ]
       },
       {
         "id": "CA19",
@@ -8451,13 +8593,13 @@
         "title": "2 MB-aligned large allocations (deterministic THP coverage)",
         "gate": "All processes reach the fast THP mode: median gain >= 3x robust sd_p and sd_p halved on gap/xz",
         "status": "running",
-        "number": "2026-11-26 (UNCONFIRMED, one session; ca19bc.md): headline is the identical-layout CA19c contrast aligned vs pass, mean of per-job % over 3 jobs, 95% t CI: gap c2 -4.54 [-4.66,-4.42], gap c7 -2.87 [-4.17,-1.56], jpeg -1.23/-1.06, xz -0.97/-0.58, zstd c2 -1.01, zstd c7 +0.20 (null). quickjs: wrapper costs +0.9-1.3% (no >=1 MiB blocks). SUPERSEDED as headline: gap c7 -3.92% vs layout-unmatched O2 and the handoff \"3.6%\" (pooled median). Mechanism: DTLB walk counts do not carry it; 0x4005 argument withdrawn.",
-        "decision": "Continue: gain holds under identical layout, larger on Perf. Second session e6-ca19r/e6-ca19cr queued (python3 research/analysis-2026-11-26/ca19bc.py e6-ca19r- e6-ca19cr-); CA19t (THP never/madvise) queued; builds needed: counter KAT for 0x5/0x34, in-mapping offset wrapper, percore-ha2 sqlite/lua/crypto.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (two sessions, self-audited research/audit-2026-11-29/layout_audit.md; research/analysis-2026-11-29/layout.md): aligned vs pass, identical binary, mean of per-job % over 6 jobs, 95% t: gap c2 -4.49 [-4.57,-4.41], c7 -3.09 [-3.59,-2.60]; jpeg -1.22/-1.07; xz -0.84/-0.53 (session 2 alone covers 0; pooled CI too narrow given a session term); zstd c2 -0.82 (session term +0.37), zstd c7 null. Perf gains more than Prime in all 4 workloads. CA19t: under THP never every aligned-vs-pass cell is null (gap c2 +0.04 [-0.16,+0.24]); under madvise it grows (gap -11.12/-7.16, xz -5.09/-3.52). Supported wording: the gain needs huge-page backing; 2 MiB-aligned placement alone (vs a 4 KiB shift) gives nothing. Contrary: jpeg c2 aligned slower under never (+0.44). quickjs +1.30/+0.89 is the wrapper-linked binary (offset binary equally slow, +1.06% instructions), not alignment. ~0.5-0.85 pt of gap/jpeg gain is non-user time (faults not measured).",
+        "decision": "Continue: mechanism (faults/stime readback, hot-array-only MADV_HUGEPAGE), TLB-reach KAT 0x5/0x34 per core type to explain the Perf>Prime asymmetry (round 7d).",
+        "updated": "2026-11-29",
         "prior_art": "See research/ideas/brainstorm-2026-11-23-chipaware.md and research/ideas/prior-art-2026-11-23.md",
         "line": "Chip-aware compilation and AIP",
         "paper": "P-D",
-        "readiness": 1,
+        "readiness": 4,
         "tier": "exploratory",
         "job_families": [
           "e6-ca19",
@@ -8473,6 +8615,21 @@
             "date": "2026-11-26",
             "field": "number",
             "old": "gap c7 -3.92% simple (-4.00% as mean 100*ln ratio; sd 0.41, n=3 jobs x 10 processes/arm), sd_p 0.81->0.084%; xz c7 -0.63%; vs 4 KiB-offset control gap -3.5%, xz -0.9% (control not exactly layout-matched: libc after the wrapper shifts 32 B, string routines 64 B in xz/lua/sqlite); xz mechanism unverified: aligned build has MORE DTLB walks (65.8k vs 30.4k) yet is faster (audit research/audit-2026-11-24/layout.md)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "2026-11-26 (UNCONFIRMED, one session; ca19bc.md): headline is the identical-layout CA19c contrast aligned vs pass, mean of per-job % over 3 jobs, 95% t CI: gap c2 -4.54 [-4.66,-4.42], gap c7 -2.87 [-4.17,-1.56], jpeg -1.23/-1.06, xz -0.97/-0.58, zstd c2 -1.01, zstd c7 +0.20 (null). quickjs: wrapper costs +0.9-1.3% (no >=1 MiB blocks). SUPERSEDED as headline: gap c7 -3.92% vs layout-unmatched O2 and the handoff \"3.6%\" (pooled median). Mechanism: DTLB walk counts do not carry it; 0x4005 argument withdrawn."
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "Continue: gain holds under identical layout, larger on Perf. Second session e6-ca19r/e6-ca19cr queued (python3 research/analysis-2026-11-26/ca19bc.py e6-ca19r- e6-ca19cr-); CA19t (THP never/madvise) queued; builds needed: counter KAT for 0x5/0x34, in-mapping offset wrapper, percore-ha2 sqlite/lua/crypto."
+          },
+          {
+            "date": "2026-11-29",
+            "field": "readiness",
+            "old": 1
           }
         ]
       },
@@ -8728,9 +8885,9 @@
         "title": "Per-PC miss labels from the board as the insertion oracle",
         "gate": "Effect relative to measured process-to-process noise; see research/ideas/brainstorm-2026-11-23-chipaware.md",
         "status": "running",
-        "number": "N11 L2 labels (gap s20): SSSP 23-27%, BFS 10-11%, PR 0.2% (its L1D 35-38%); label sets agree across core types within 4 pts; DRAM misses at neighbour-list heads of frontier/queue vertices (static blind rule never prefetches there)",
-        "decision": "2026-11-26 (unconfirmed, relink.md pfp): gate met in 5 cells (ca10 vs none s20 -11.27/-8.63%, s18 -6.98/-4.00, s20 native c2 -12.62); all benefit from the SSSP list-head site; per-core distance unsupported; at scale 15 ca10 costs +2.0/+3.1% (label rule needs an absolute miss-rate threshold). Replication e6-pfpr queued 11-26.",
-        "updated": "2026-11-26",
+        "number": "2026-11-29 (self-audited): gate met in every session: ca10 vs none s20 -11.35/-9.07, s18 -6.98/-3.99, 10/10 layouts faster; scale 15 costs +2.06/+2.99. Caveats: labels trained on the s20 inputs (in-sample); ca10 vs the single SSSP-site arm is null (+0.13/-0.33), so the per-PC rule adds nothing beyond one site; D128 beats D64 on both cores (per-core distance refuted).",
+        "decision": "Continue: D96-256 on the SSSP list-head site; out-of-sample inputs; absolute miss-rate rule at scale 15 (round 7d).",
+        "updated": "2026-11-29",
         "prior_art": "See research/ideas/brainstorm-2026-11-23-chipaware.md and research/ideas/prior-art-2026-11-23.md",
         "line": "Chip-aware compilation and AIP",
         "paper": "P-D",
@@ -8746,6 +8903,16 @@
             "date": "2026-11-26",
             "field": "decision",
             "old": "Continue: pfp arms (TDL|SSL list-ahead) vs none/blind/blind3/all, per-core distance (64/128) and cross arm, 5 layouts, scales 20/18/15 (percore-rl3 gap_pfp); research/analysis-2026-11-24/backlog.md"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "number",
+            "old": "N11 L2 labels (gap s20): SSSP 23-27%, BFS 10-11%, PR 0.2% (its L1D 35-38%); label sets agree across core types within 4 pts; DRAM misses at neighbour-list heads of frontier/queue vertices (static blind rule never prefetches there)"
+          },
+          {
+            "date": "2026-11-29",
+            "field": "decision",
+            "old": "2026-11-26 (unconfirmed, relink.md pfp): gate met in 5 cells (ca10 vs none s20 -11.27/-8.63%, s18 -6.98/-4.00, s20 native c2 -12.62); all benefit from the SSSP list-head site; per-core distance unsupported; at scale 15 ca10 costs +2.0/+3.1% (label rule needs an absolute miss-rate threshold). Replication e6-pfpr queued 11-26."
           }
         ],
         "note": " | AUDIT 2026-11-26 CONFIRMED-WITH-CAVEAT: labels profiled on the same deterministic graphs (s20 gain is in-sample); s18 a partial hold-out (-6.98/-4.00). Next: true hold-out graphs."
